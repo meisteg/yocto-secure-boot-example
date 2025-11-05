@@ -1,0 +1,4 @@
+/build
+/layers/*
+!/layers/meta-sb-example
+.kas_shell_history

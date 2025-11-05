@@ -1,0 +1,17 @@
+header:
+  version: 14
+  includes:
+  - common.yaml
+
+machine: intel-corei7-64
+
+repos:
+  meta-intel:
+    url: "https://git.yoctoproject.org/git/meta-intel"
+    commit: a75e59bdba66fa6dcab8f2208e73fbf2fc576457
+    path: layers/meta-intel
+
+local_conf_header:
+  fstypes: |
+    # Enable faster flashing with bmaptool
+    IMAGE_FSTYPES += "wic.bmap"

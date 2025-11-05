@@ -1,0 +1,55 @@
+header:
+  version: 14
+
+distro: poky
+
+target:
+  - sb-example-image
+
+repos:
+  poky:
+    url: "https://git.yoctoproject.org/git/poky"
+    # walnascar-5.2.3
+    commit: db04028d9070f05c3b5dee728473fb234bd24f05
+    path: layers/poky
+    layers:
+      meta:
+      meta-poky:
+      meta-yocto-bsp:
+
+  meta-openembedded:
+    url: "https://github.com/openembedded/meta-openembedded"
+    commit: dca497d728792e3cb655c78455c2d649af312ce8
+    path: layers/meta-openembedded
+    layers:
+      meta-oe:
+      meta-perl:
+
+  meta-secure-core:
+    url: "https://github.com/Wind-River/meta-secure-core"
+    commit: 243281acbb4d3839b80b795030a7f4900e254735
+    path: layers/meta-secure-core
+    layers:
+      meta-efi-secure-boot:
+      meta-secure-core-common:
+      meta-signing-key:
+
+  meta-sb-example:
+    path: layers/meta-sb-example
+
+local_conf_header:
+  reduce_diskspace: |
+    INHERIT += "rm_work"
+
+  secure_boot_setup: |
+    INIT_MANAGER = "systemd"
+    INITRAMFS_IMAGE = "secure-core-image-initramfs"
+    DISTRO_FEATURES_NATIVE:append = " efi-secure-boot"
+    DISTRO_FEATURES:append = " efi-secure-boot modsign"
+    MACHINE_FEATURES_NATIVE:append = " efi"
+    MACHINE_FEATURES:append = " efi"
+    PACKAGE_CLASSES = "package_rpm"
+    SECURE_CORE_IMAGE_EXTRA_INSTALL ?= "\
+        packagegroup-efi-secure-boot \
+    "
+    IMAGE_INSTALL:append = " kernel-image-bzimage"

@@ -1,0 +1,6 @@
+header:
+  version: 14
+  includes:
+  - common.yaml
+
+machine: genericx86-64
